@@ -111,6 +111,8 @@ sudo apt install -y {{ $packages | join " " }}
 
 
 {{ else if eq .chezmoi.os "darwin" -}}
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
+
 brew tap syncdk/yawsso
 brew install {{ $packages | join " " }}
 {{ end -}}
