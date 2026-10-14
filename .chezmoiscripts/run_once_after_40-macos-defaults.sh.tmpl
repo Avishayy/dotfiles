@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+
+set -euo pipefail
+
+# Disable "Look up & data detectors" (the popup window on force click)
+echo "Disabling trackpad look up & data detectors"
+defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
+
+{{ end -}}
