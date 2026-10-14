@@ -8,6 +8,11 @@ set -euo pipefail
 
 echo $SHELL
 
+if [ -z "${NVM_DIR:-}" ]; then
+  export NVM_DIR="$HOME/.nvm"
+fi
+. "$NVM_DIR/nvm.sh"
+
 # First, let's make sure the latest node version is installed
 echo "Installing latest node version"
 nvm install node
