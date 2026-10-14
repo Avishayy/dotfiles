@@ -13,9 +13,9 @@ if [ -z "${NVM_DIR:-}" ]; then
 fi
 . "$NVM_DIR/nvm.sh"
 
-# First, let's make sure the latest node version is installed
-echo "Installing latest node version"
-nvm install node
+# pnpm comes from corepack, which only ships with node LTS (removed in node 25+)
+echo "Using node LTS"
+nvm use --lts
 
 # now, use pnpm to install the packages
 echo "Installing global npm packages using pnpm"
