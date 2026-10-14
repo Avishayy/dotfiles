@@ -12,4 +12,11 @@ echo "Setting fast key repeat"
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
+# Swap fn (globe) and control on the built-in keyboard (0-0-0), takes effect after logout
+echo "Swapping fn and control keys"
+defaults -currentHost write NSGlobalDomain com.apple.keyboard.modifiermapping.0-0-0 -array \
+    '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>1095216660483</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771300</integer></dict>' \
+    '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771296</integer><key>HIDKeyboardModifierMappingDst</key><integer>1095216660483</integer></dict>' \
+    '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771300</integer><key>HIDKeyboardModifierMappingDst</key><integer>1095216660483</integer></dict>' \
+    '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>280379760050179</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771296</integer></dict>'
 {{ end -}}
