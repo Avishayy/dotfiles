@@ -10,5 +10,8 @@ VERSION="3.11"
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
 
+# Python 3.11 doesn't build against openssl@4, which is homebrew's default
+export PYTHON_BUILD_HOMEBREW_OPENSSL_FORMULA=openssl@3
+
 pyenv install --skip-existing $VERSION
 pyenv global $VERSION
