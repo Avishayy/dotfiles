@@ -2,8 +2,16 @@
 #!/bin/bash
 
 {{ if eq .chezmoi.os "darwin" }}
-echo "Not installing Slack on Mac"
-exit 0
+set -euo pipefail
+
+# Slack auto-updates itself on Mac, so only install it if it's missing
+if [ ! -d /Applications/Slack.app ]; then
+    echo "Installing Slack"
+    eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
+    brew install --cask slack
+else
+    echo "Slack already installed"
+fi
 {{ else }}
 set -euo pipefail
 
