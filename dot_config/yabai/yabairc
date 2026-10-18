@@ -32,7 +32,7 @@ yabai -m mouse_drop_action swap
 yabai -m config window_animation_duration 0.0
 
 # focus and mouse behavior
-yabai -m config focus_follows_mouse autoraise
+yabai -m config focus_follows_mouse off
 yabai -m config mouse_follows_focus off
 
 # window opacity for better visual feedback
