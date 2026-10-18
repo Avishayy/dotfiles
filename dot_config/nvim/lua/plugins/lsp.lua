@@ -174,9 +174,6 @@ return {
         },
       })
       vim.lsp.enable("graphql")
-
-      -- Copilot Language Server
-      vim.lsp.enable("copilot")
     end,
   },
   {
@@ -202,7 +199,6 @@ return {
         automatic_enable = false,
         ensure_installed = {
           "biome",
-          "copilot",
           "cssls",
           "cssmodules_ls",
           "denols",
