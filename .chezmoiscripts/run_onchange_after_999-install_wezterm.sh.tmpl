@@ -2,8 +2,17 @@
 
 set -eufo pipefail
 
-{{ if ne .chezmoi.os "linux" -}}
-    # Currently only for linux
+{{ if eq .chezmoi.os "darwin" -}}
+if [ ! -d /Applications/WezTerm.app ]; then
+    echo "Installing wezterm"
+    eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
+    brew install --cask wezterm
+else
+    echo "wezterm already installed"
+fi
+exit 0
+{{ else if ne .chezmoi.os "linux" -}}
+    # Currently only for linux and mac
     exit 0
 {{ end }}
 
