@@ -129,8 +129,10 @@ if [ -f '/Users/avishay/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then .
 
 # load custom functions
 source $HOME/.functions.zsh
-# custom completions
-source $HOME/.zshcompletions
+# custom completions (machine-local, not managed by chezmoi)
+if [[ -r "$HOME/.zshcompletions" ]]; then
+  source "$HOME/.zshcompletions"
+fi
 
 # Initialize development tools (slow operations that shouldn't be in .zshenv)
 # Cargo
