@@ -7,6 +7,10 @@ set -euo pipefail
 echo "Disabling trackpad look up & data detectors"
 defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
 
+# Disable natural scrolling, takes effect after logout
+echo "Disabling natural scrolling"
+defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+
 # Fastest key repeat allowed by System Settings (units of 15ms), takes effect after logout
 echo "Setting fast key repeat"
 defaults write NSGlobalDomain KeyRepeat -int 2
