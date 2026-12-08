@@ -1,10 +1,11 @@
 #!/bin/zsh
 
-echo "Creating nvim venv"
-python3 -mvenv $HOME/.nvim_venv
+set -euo pipefail
 
-echo "Activating nvim venv"
-. $HOME/.nvim_venv/bin/activate
+export PATH="$HOME/.local/bin:$PATH"
+
+echo "Creating nvim venv"
+uv venv --allow-existing --python 3.11 $HOME/.nvim_venv
 
 echo "Installing nvim venv packages"
-pip install pynvim
+uv pip install --python $HOME/.nvim_venv/bin/python pynvim

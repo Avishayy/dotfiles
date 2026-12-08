@@ -140,10 +140,9 @@ if [[ -r "$HOME/.cargo/env" ]]; then
   . "$HOME/.cargo/env"
 fi
 
-# Pyenv
-if command -v pyenv &>/dev/null; then
-  eval "$(pyenv init -)"
-fi
+# Python is managed by uv, which puts python/python3 in ~/.local/bin.
+# macOS path_helper (/etc/zprofile) moves system dirs first, so put it back in front
+path=($HOME/.local/bin $path)
 
 # NVM
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

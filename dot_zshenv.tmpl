@@ -9,9 +9,6 @@ path+=($HOME/.local/bin)
 path+=($HOME/scripts)
 
 # Environment variables (not initialization!)
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && path+=($PYENV_ROOT/bin)
-
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
 
 export PNPM_HOME=$HOME/.local/share/pnpm
