@@ -20,8 +20,19 @@ echo "Installing latest Node.js LTS with nvm"
 nvm install --lts
 nvm use --lts
 
+{{ if eq .chezmoi.os "darwin" -}}
+# On macOS pnpm comes from homebrew (see install-packages), independent of the active node
+echo "pnpm is installed via homebrew"
+{{- else -}}
+# Node 25+ (including LTS 26+) no longer bundles corepack, install it from npm
+if ! command -v corepack &> /dev/null; then
+  echo "corepack not bundled with this node, installing it via npm"
+  npm install -g corepack
+fi
+
 echo "Enabling corepack and activating pnpm"
 corepack enable
 corepack prepare pnpm@latest --activate
 
 echo "pnpm installed via corepack"
+{{- end }}

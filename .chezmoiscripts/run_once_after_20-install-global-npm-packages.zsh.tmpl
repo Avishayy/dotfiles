@@ -14,7 +14,7 @@ if [ -z "${NVM_DIR:-}" ]; then
 fi
 . "$NVM_DIR/nvm.sh"
 
-# pnpm comes from corepack, which only ships with node LTS (removed in node 25+)
+# pnpm runs on the active node (homebrew on macOS, corepack on linux)
 echo "Using node LTS"
 nvm use --lts
 
