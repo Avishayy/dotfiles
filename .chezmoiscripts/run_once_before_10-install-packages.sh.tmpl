@@ -69,12 +69,12 @@ set -eufo pipefail
         "readline"
         "xz"
         "sqsmover"
-        "koekeishiya/formulae/yabai"
-        "koekeishiya/formulae/skhd"
+        "asmvik/formulae/yabai"
+        "asmvik/formulae/skhd"
         "bluesnooze"
         "kubectl"
         "hashicorp/tap/terraform"
-        "syncdk/yawsso/yawsso"
+        "systemmanic/yawsso/yawsso"
         "gh"
         "openssl@3"
     ) }}
@@ -130,7 +130,7 @@ sudo apt install -y {{ $packages | join " " }}
 {{ else if eq .chezmoi.os "darwin" -}}
 eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
 
-brew tap syncdk/yawsso
+brew tap systemmanic/yawsso
 brew tap hashicorp/tap
 brew install {{ $packages | join " " }}
 {{ end -}}
