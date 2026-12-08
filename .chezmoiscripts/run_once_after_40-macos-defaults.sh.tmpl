@@ -23,4 +23,9 @@ defaults -currentHost write NSGlobalDomain com.apple.keyboard.modifiermapping.0-
     '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771296</integer><key>HIDKeyboardModifierMappingDst</key><integer>1095216660483</integer></dict>' \
     '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771300</integer><key>HIDKeyboardModifierMappingDst</key><integer>1095216660483</integer></dict>' \
     '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>280379760050179</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771296</integer></dict>'
+
+# Auto-hide the Dock, show it only when hovering at the screen edge
+echo "Enabling Dock auto-hide"
+defaults write com.apple.dock autohide -bool true
+killall Dock
 {{ end -}}
