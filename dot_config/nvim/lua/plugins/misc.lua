@@ -166,4 +166,13 @@ return {
     },
     dependencies = { "nvim-tree/nvim-web-devicons" },
   },
+  {
+    "kevalin/mermaid.nvim",
+    ft = "mermaid",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    opts = {
+      -- linting needs mermaid-cli (mmdc); only enable it when installed
+      lint = { enabled = vim.fn.executable("mmdc") == 1 },
+    },
+  },
 }
