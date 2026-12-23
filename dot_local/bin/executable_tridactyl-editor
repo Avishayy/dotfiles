@@ -1,0 +1,10 @@
+#!/bin/sh
+# Editor for Tridactyl's :editor. Opens the file in nvim in a new WezTerm window,
+# brings that window to the front (macOS opens it behind Firefox otherwise),
+# and waits until it closes so Tridactyl reads the edited text back.
+
+/opt/homebrew/bin/wezterm start --always-new-process -- "$HOME/.local/bin/nvim" "$@" &
+pid=$!
+sleep 0.5
+osascript -e "tell application \"System Events\" to set frontmost of (first process whose unix id is $pid) to true" >/dev/null 2>&1
+wait "$pid"

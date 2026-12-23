@@ -1,0 +1,26 @@
+" Tridactyl config, loaded on Firefox start (needs the native messenger)
+" Settings not listed here are kept as-is.
+
+set smoothscroll true
+
+" Catppuccin Mocha, like nvim (themes/catppuccin-mocha.css)
+colours catppuccin-mocha
+
+" claude.ai: f/F skip JavaScript-only (grey) hints; ;o still hints everything
+bindurl claude\.ai f hint -J
+bindurl claude\.ai F hint -bJ
+
+" claude.ai: gc focuses the largest scrollable area (the conversation) so j/k scroll it
+bindurl claude\.ai gc js [...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight).sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight).slice(0,1).forEach(t=>{t.tabIndex=-1,t.focus({preventScroll:true})})
+
+" claude.ai: gl focuses the leftmost tall scrollable area (the recent chats sidebar) so j/k scroll it
+bindurl claude\.ai gl js [...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight&&e.clientHeight>innerHeight/2).sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left).slice(0,1).forEach(t=>{t.tabIndex=-1,t.focus({preventScroll:true})})
+
+" :editor (<C-i> in a text field) opens it in nvim in a new WezTerm window
+set editorcmd /Users/avishay/.local/bin/tridactyl-editor %f
+
+" jk / kj leaves a text field, like in nvim (see jk-escape.js next to this file)
+autocmd DocLoad .* js -r jk-escape.js
+
+" claude.ai: leaving the prompt from the keyboard focuses the chat history (see claude-focus-chat.js)
+autocmd DocLoad claude\.ai js -r claude-focus-chat.js

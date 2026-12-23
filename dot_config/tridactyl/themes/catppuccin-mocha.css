@@ -1,0 +1,124 @@
+/* Catppuccin Mocha for Tridactyl, to match nvim (catppuccin) and WezTerm.
+ * Palette: https://catppuccin.com/palette (Mocha). Loaded by `colours catppuccin-mocha`. */
+:root {
+    --ctp-rosewater: #f5e0dc;
+    --ctp-pink: #f5c2e7;
+    --ctp-mauve: #cba6f7;
+    --ctp-red: #f38ba8;
+    --ctp-peach: #fab387;
+    --ctp-yellow: #f9e2af;
+    --ctp-green: #a6e3a1;
+    --ctp-teal: #94e2d5;
+    --ctp-sky: #89dceb;
+    --ctp-blue: #89b4fa;
+    --ctp-lavender: #b4befe;
+    --ctp-text: #cdd6f4;
+    --ctp-subtext0: #a6adc8;
+    --ctp-overlay0: #6c7086;
+    --ctp-surface1: #45475a;
+    --ctp-surface0: #313244;
+    --ctp-base: #1e1e2e;
+    --ctp-mantle: #181825;
+    --ctp-crust: #11111b;
+
+    /* Generic */
+    --tridactyl-font-family: "FiraCode Nerd Font", "Fira Code", "SF Mono", monospace;
+    --tridactyl-bg: var(--ctp-base);
+    --tridactyl-fg: var(--ctp-text);
+
+    /* Mode indicator */
+    --tridactyl-status-fg: var(--ctp-text);
+    --tridactyl-status-bg: var(--ctp-mantle);
+    --tridactyl-status-border: 1px solid var(--ctp-surface1);
+
+    /* Search highlight */
+    --tridactyl-search-highlight-color: var(--ctp-yellow);
+
+    /* Hint labels */
+    --tridactyl-hintspan-font-family: var(--tridactyl-font-family);
+    --tridactyl-hintspan-fg: var(--ctp-crust);
+    --tridactyl-hintspan-bg: var(--ctp-blue);
+    --tridactyl-hintspan-js-background: var(--ctp-overlay0);
+    --tridactyl-hintspan-border-width: 1px;
+    --tridactyl-hintspan-border-color: var(--ctp-crust);
+    --tridactyl-hintspan-active-fg: var(--ctp-crust);
+    --tridactyl-hintspan-active-bg: var(--ctp-peach);
+    --tridactyl-hintspan-pressed-fg: var(--ctp-surface1);
+
+    /* Hinted elements */
+    --tridactyl-hint-outline: 1px solid var(--ctp-mauve);
+    --tridactyl-hint-active-fg: var(--ctp-crust);
+    --tridactyl-hint-active-bg: var(--ctp-peach);
+    --tridactyl-hint-active-outline: 1px solid var(--ctp-peach);
+    --tridactyl-hint-highlight-fg: var(--ctp-sky);
+    --tridactyl-hint-highlight-bg: var(--ctp-blue);
+    --tridactyl-hint-highlight-active-fg: var(--ctp-yellow);
+    --tridactyl-hint-highlight-active-bg: var(--ctp-peach);
+
+    /* Command line */
+    --tridactyl-cmdl-fg: var(--ctp-text);
+    --tridactyl-cmdl-bg: var(--ctp-mantle);
+    --tridactyl-cmdl-font-family: var(--tridactyl-font-family);
+
+    /* Completions */
+    --tridactyl-cmplt-fg: var(--ctp-text);
+    --tridactyl-cmplt-bg: var(--ctp-base);
+    --tridactyl-cmplt-font-family: var(--tridactyl-font-family);
+    --tridactyl-cmplt-border-top: 1px solid var(--ctp-surface1);
+    --tridactyl-header-first-bg: var(--ctp-mantle);
+    --tridactyl-header-second-bg: var(--ctp-mantle);
+    --tridactyl-header-third-bg: var(--ctp-mantle);
+    --tridactyl-header-font-weight: bold;
+    --tridactyl-url-fg: var(--ctp-blue);
+    --tridactyl-url-bg: none;
+    --tridactyl-of-fg: var(--ctp-text);
+    --tridactyl-of-bg: var(--ctp-surface0);
+
+    /* Tridactyl's own pages */
+    --tridactyl-highlight-box-bg: var(--ctp-surface0);
+    --tridactyl-highlight-box-fg: var(--ctp-text);
+}
+
+#command-line-holder {
+    border-top: 1px solid var(--ctp-mauve);
+}
+
+/* the "> " prompt before the command line, like nvim's cmdline */
+:root #tridactyl-colon::before {
+    color: var(--ctp-mauve);
+    content: "> ";
+    font-weight: bold;
+}
+
+:root #tridactyl-input {
+    width: calc(100% - 3em);
+    padding-left: 0 !important;
+}
+
+/* JavaScript-only hints (the ;o / grey ones) stay visibly different */
+span.TridactylHint.TridactylJSHint {
+    color: var(--ctp-text) !important;
+}
+
+span.TridactylHint.TridactylJSHint.TridactylHintSpanActive {
+    color: var(--tridactyl-hintspan-active-fg) !important;
+}
+
+td.excmd,
+td.name {
+    color: var(--ctp-mauve);
+}
+
+td.title {
+    color: var(--ctp-text);
+}
+
+:root #completions td.documentation,
+:root #completions td.doc {
+    color: var(--ctp-subtext0);
+    font-style: italic;
+}
+
+:root.TridactylOwnNamespace a {
+    color: var(--ctp-blue);
+}
